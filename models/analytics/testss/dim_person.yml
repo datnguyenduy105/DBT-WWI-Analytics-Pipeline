@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_person
+    columns:
+      - name: person_key
+        tests:
+          - not_null
+          - unique  
+
+      - name: full_name
+        tests:
+          - not_null  
+
+      - name: preferred_name
+        tests:
+          - not_null    
+
+      - name: is_permitted_to_logon
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Permitted to Logon', 'Not Permitted to Logon', 'Undefined','Invalid']
+
+      - name: is_system_user
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['System User', 'Not System User', 'Undefined','Invalid']
+
+      - name: is_employee
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Employee', 'Not Employee', 'Undefined','Invalid']
+
+      - name: is_salesperson
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Salesperson', 'Not Salesperson', 'Undefined','Invalid']
